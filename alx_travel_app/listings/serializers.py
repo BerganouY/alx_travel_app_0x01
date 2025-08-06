@@ -12,7 +12,7 @@ class UserSerializer(serializers.ModelSerializer):
 
 
 class ListingSerializer(serializers.ModelSerializer):
-    owner = UserSerializer(read_only=True)
+    owner = serializers.ReadOnlyField(source='owner.username')
 
     class Meta:
         model = Listing
@@ -20,12 +20,12 @@ class ListingSerializer(serializers.ModelSerializer):
 
 
 class BookingSerializer(serializers.ModelSerializer):
-    listing = ListingSerializer(read_only=True)
-    user = UserSerializer(read_only=True)
+    user = serializers.ReadOnlyField(source='user.username')
+    listing = serializers.PrimaryKeyRelatedField(queryset=Listing.objects.all())
 
     class Meta:
         model = Booking
-        fields = '__all__'
+        fields = ['id', 'listing', 'user', 'start_date', 'end_date', 'status']
 
 
 class ReviewSerializer(serializers.ModelSerializer):
@@ -35,3 +35,5 @@ class ReviewSerializer(serializers.ModelSerializer):
     class Meta:
         model = Review
         fields = '__all__'
+
+

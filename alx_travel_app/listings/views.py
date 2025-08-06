@@ -11,6 +11,9 @@ from .serializers import (
     CategorySerializer, ListingSerializer, ListingListSerializer,
     ListingImageSerializer, ReviewSerializer, BookingSerializer
 )
+from rest_framework.permissions import IsAuthenticatedOrReadOnly
+from .permissions import IsOwnerOrReadOnly
+
 
 
 class CategoryViewSet(viewsets.ModelViewSet):
